@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biruk & Memru</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f5fa; color: #172033; font-family: Arial, sans-serif; text-align: center; }
+    header { background: #123b78; color: #fff; padding: 28px 16px; }
+    header h1 { margin: 5px 0 12px; font-size: 32px; }
+    header p { margin: 0; font-size: 17px; }
+    .card { background: #fff; max-width: 560px; margin: 24px auto; padding: 24px 20px; border-radius: 18px; width: calc(100% - 32px); }
+    .card h2 { font-size: 25px; }
+    .price { font-size: 19px; margin: 18px 0 24px; }
+    input, button { display: block; width: 100%; padding: 15px; margin: 12px 0; border-radius: 10px; font-size: 16px; }
+    input { border: 1px solid #ccc; background: #fff; }
+    button { border: 0; background: #123b78; color: #fff; font-weight: bold; cursor: pointer; }
+    button:disabled { opacity: .65; }
+    #notice { display: none; padding: 13px; margin-top: 14px; border-radius: 9px; line-height: 1.6; text-align: left; background: #fff4d6; color: #684b00; }
+    footer { padding: 12px 0 28px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Biruk & Memru</h1>
+    <p>Online National Lottery Management</p>
+  </header>
+
+  <main class="card">
+    <h2>እንኳን ወደ App በደህና መጡ</h2>
+    <p class="price">የትኬት ዋጋ: 400 ብር</p>
+
+    <form id="registrationForm">
+      <input id="fullName" type="text" placeholder="የተጠቃሚ ሙሉ ስም" autocomplete="name" required>
+      <input id="phone" type="tel" inputmode="numeric" placeholder="የስልክ ቁጥር" autocomplete="tel" pattern="[0-9+ ]{9,15}" required>
+      <input id="ticketCount" type="number" min="1" step="1" placeholder="የትኬት ብዛት" required>
+      <button id="registerButton" type="submit">መረጃ መመዝገብ</button>
+    </form>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer>© Biruk & Memru</footer>
+
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const count = Number(document.getElementById('ticketCount').value);
+      const notice = document.getElementById('notice');
+
+      if (!name || !phone || !Number.isInteger(count) || count < 1) {
+        notice.style.display = 'block';
+        notice.textContent = 'እባክዎ ሁሉንም ቦታዎች በትክክል ይሙሉ።';
+        return;
+      }
+
+      notice.style.display = 'block';
+      notice.textContent = 'የButton ሙከራ ተሳክቷል። ግን ይህ የሙከራ ገጽ ብቻ ነው፤ መረጃዎ ወደ Database አልተላከም እና አልተመዘገበም። እውነተኛ ምዝገባ ከመጀመራችን በፊት ደህንነቱ የተጠበቀ Backend ማዘጋጀት አለብን።';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
